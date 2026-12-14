@@ -1,0 +1,26 @@
+# Core Web & Database
+Flask==3.1.0
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-WTF==1.2.2
+python-dotenv==1.0.1
+Werkzeug==3.1.3
+
+# Scientific & Evaluation
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+Pillow==11.1.0
+
+# Deep Learning (CPU-friendly)
+torch==2.6.0
+torchvision==0.21.0
+
+# Media Processing
+opencv-python-headless==4.11.0.86
+librosa==0.10.2.post1
+soundfile==0.13.1
+
+# Testing
+pytest==8.3.4

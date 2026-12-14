@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Detection History — TruthLens{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Your Detection History</h2>
+  {% if records %}
+  <table>
+    <thead><tr><th>ID</th><th>Timestamp (UTC)</th><th>Modality</th><th>Filename</th><th>Predicted Class</th><th>Score</th><th>Threshold</th><th>Model</th><th>Report</th></tr></thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td>#{{ r.id }}</td>
+        <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+        <td>{{ r.modality|upper }}</td>
+        <td>{{ r.original_filename }}</td>
+        <td><span class="badge {{ 'badge-manip' if r.predicted_label == 'MANIPULATED' else 'badge-auth' }}">{{ r.predicted_label }}</span></td>
+        <td>{{ '%.4f'|format(r.manipulation_score) }}</td>
+        <td>{{ '%.2f'|format(r.decision_threshold) }}</td>
+        <td><code>{{ r.model_name }}</code></td>
+        <td><a href="{{ url_for('main.result_detail', record_id=r.id) }}" style="color:var(--accent);">Details</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);">No records found.</p>
+  {% endif %}
+</div>
+{% endblock %}

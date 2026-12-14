@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Video Analysis — TruthLens{% endblock %}
+{% block content %}
+<div class="card" style="max-width:620px;margin:1rem auto;">
+  <h2>Video Authenticity Analysis</h2>
+  <p style="color:var(--muted);">Samples 10 frames uniformly across the video, finds the face in each frame, scores the face crops with the image face model, and combines the scores with the median. Needs a clear, front-facing person; other videos are rejected. Supported formats: MP4, AVI, MOV, MKV, WEBM.</p>
+  <form method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Select Video File</label>
+    <input type="file" name="media_file" accept=".mp4,.avi,.mov,.mkv,.webm" required>
+    <button type="submit" class="btn">Analyze Video</button>
+  </form>
+</div>
+{% endblock %}

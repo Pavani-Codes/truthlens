@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Image Analysis — TruthLens{% endblock %}
+{% block content %}
+<div class="card" style="max-width:620px;margin:1rem auto;">
+  <h2>Image Authenticity Analysis</h2>
+  <p style="color:var(--muted);">Evaluates face images using MobileNetV3-Small trained on human face crops (real vs. deepfake/AI-generated faces). Works best on clear, front-facing portraits. Supported formats: JPG, JPEG, PNG, WEBP.</p>
+  <form method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Select Image File</label>
+    <input type="file" name="media_file" accept=".jpg,.jpeg,.png,.webp" required>
+    <button type="submit" class="btn">Analyze Image</button>
+  </form>
+</div>
+{% endblock %}

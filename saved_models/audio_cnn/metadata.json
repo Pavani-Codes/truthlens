@@ -1,0 +1,49 @@
+{
+  "modality": "audio",
+  "model_name": "audio_logmel_cnn_v1",
+  "architecture": "3-Layer 2D-CNN on [1, 64, 63] Log-Mel Spectrograms",
+  "class_to_idx": {
+    "AUTHENTIC": 0,
+    "MANIPULATED": 1
+  },
+  "positive_class": "MANIPULATED",
+  "decision_threshold": 0.56,
+  "preprocessing": {
+    "sample_rate": 16000,
+    "duration_sec": 2.0,
+    "feature_type": "log_mel_2d"
+  },
+  "validation_metrics": {
+    "accuracy": 0.952755905511811,
+    "f1_manipulated": 0.9516129032258065,
+    "roc_auc": 0.9915632754342432
+  },
+  "test_metrics": {
+    "accuracy": 0.9448818897637795,
+    "precision_manipulated": 0.953125,
+    "recall_manipulated": 0.9384615384615385,
+    "f1_manipulated": 0.9457364341085271,
+    "roc_auc": 0.9682382133995038,
+    "confusion_matrix": [
+      [
+        59,
+        3
+      ],
+      [
+        4,
+        61
+      ]
+    ]
+  },
+  "dataset_info": {
+    "source": "UncovAI/FOR-2sec 760-clip subset (LGPL-3.0)",
+    "train_clips": 506,
+    "val_clips": 127,
+    "test_clips": 127
+  },
+  "limitations": [
+    "Evaluates 2.0-second 16kHz normalized windows; uncalibrated sigmoid scores.",
+    "Trained on Fake-or-Real TTS/human speech; unseen modern voice-cloning vocoders require retraining.",
+    "Splits are at clip level (no speaker IDs in the data), so the same speaker or voice engine may appear in train and test; real-world accuracy on unseen speakers is likely lower."
+  ]
+}

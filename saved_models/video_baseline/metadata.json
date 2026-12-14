@@ -1,0 +1,54 @@
+{
+  "modality": "video",
+  "model_name": "video_mobilenet_frame_median_v1",
+  "architecture": "10-Frame Uniform Sampling + Haar Face Detection/Cropping + Image MobileNetV3-Small + Median Frame-Score Aggregation",
+  "class_to_idx": {
+    "AUTHENTIC": 0,
+    "MANIPULATED": 1
+  },
+  "positive_class": "MANIPULATED",
+  "decision_threshold": 0.65,
+  "preprocessing": {
+    "num_frames": 10,
+    "frame_size": [
+      224,
+      224
+    ],
+    "temporal": true
+  },
+  "validation_metrics": null,
+  "test_metrics": null,
+  "dataset_info": {
+    "source": "SDFVD 42-clip subset",
+    "train_videos": 24,
+    "val_videos": 8,
+    "test_videos": 10
+  },
+  "limitations": [
+    "Uses the image MobileNetV3-Small model to score uniformly sampled video frames.",
+    "Aggregates frame manipulation scores using the median, not the average.",
+    "Requires detectable human faces in at least half of sampled frames for larger videos.",
+    "The 42-clip diagnostic includes clips from the available dataset splits and is not an independent held-out test result.",
+    "Experimental video functionality; benchmark performance is weak and does not establish real-world reliability."
+  ],
+  "benchmark_diagnostic": {
+    "description": "Diagnostic evaluation of the active video inference pipeline across all available dataset clips. This is not held-out test performance.",
+    "total_clips": 42,
+    "accepted_clips": 37,
+    "rejected_clips": 5,
+    "accepted_clip_threshold": 0.65,
+    "accepted_clip_accuracy": 0.5946,
+    "accepted_clip_roc_auc": 0.6491,
+    "accepted_clip_confusion_matrix": [
+      [
+        4,
+        14
+      ],
+      [
+        1,
+        18
+      ]
+    ],
+    "rejection_rate": 0.119
+  }
+}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Model Cards & Evaluation — TruthLens{% endblock %}
+{% block content %}
+<h2>Active Modality Models & Verified Benchmarks</h2>
+{% for modality, meta in models_meta.items() %}
+<div class="card">
+  <h3>{{ modality|upper }} — {{ meta.model_name }}</h3>
+  <p><strong>Architecture:</strong> {{ meta.architecture }}</p>
+  <p><strong>Label Mapping:</strong> <code>{{ meta.class_to_idx }}</code> | <strong>Positive Class:</strong> <code>{{ meta.positive_class }}</code> | <strong>Decision Threshold:</strong> {{ meta.decision_threshold }}</p>
+  <p><strong>Dataset:</strong> {{ meta.dataset_info }}</p>
+  {% if meta.test_metrics %}
+  <p><strong>Held-Out Test Metrics:</strong> Accuracy={{ '%.4f'|format(meta.test_metrics.accuracy) }}, Precision={{ '%.4f'|format(meta.test_metrics.precision_manipulated) }}, Recall={{ '%.4f'|format(meta.test_metrics.recall_manipulated) }}, F1={{ '%.4f'|format(meta.test_metrics.f1_manipulated) }}, ROC-AUC={{ '%.4f'|format(meta.test_metrics.roc_auc) }}</p>
+  <p><strong>Confusion Matrix [[TN, FP], [FN, TP]]:</strong> <code>{{ meta.test_metrics.confusion_matrix }}</code></p>
+  {% elif meta.benchmark_diagnostic %}
+  <p><strong>Diagnostic benchmark (not a held-out test):</strong> {{ meta.benchmark_diagnostic.accepted_clips }} clips accepted, {{ meta.benchmark_diagnostic.rejected_clips }} rejected | Accuracy={{ meta.benchmark_diagnostic.accepted_clip_accuracy }}, ROC-AUC={{ meta.benchmark_diagnostic.accepted_clip_roc_auc }} at threshold {{ meta.benchmark_diagnostic.accepted_clip_threshold }}</p>
+  <p><strong>Confusion Matrix [[TN, FP], [FN, TP]]:</strong> <code>{{ meta.benchmark_diagnostic.accepted_clip_confusion_matrix }}</code></p>
+  {% endif %}
+  <h4>Known Limitations</h4>
+  <ul>
+    {% for lim in meta.limitations %}
+      <li>{{ lim }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+{% endblock %}

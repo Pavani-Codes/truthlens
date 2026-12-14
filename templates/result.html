@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result &mdash; TruthLens{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Detection Result &mdash; {{ record.modality|upper }}</h2>
+  <p><strong>Submitted File:</strong> {{ record.original_filename }} (Deleted from disk immediately after inference)</p>
+  <p><strong>Predicted Class:</strong>
+    <span class="badge {{ 'badge-manip' if record.predicted_label == 'MANIPULATED' else 'badge-auth' }}">{{ record.predicted_label }}</span>
+  </p>
+  <p><strong>Uncalibrated Manipulation Score P(MANIPULATED):</strong> {{ '%.6f'|format(record.manipulation_score) }}</p>
+  <p><strong>Validation-Tuned Decision Threshold:</strong> {{ '%.4f'|format(record.decision_threshold) }}</p>
+  <p><strong>Model Artifact:</strong> <code>{{ record.model_name }}</code></p>
+  {% set meta_warnings = proc_meta.get('warnings') or [] %}
+  {% if meta_warnings %}
+  <div class="alert alert-warning" role="alert" style="background:#fff3cd;border:1px solid #ffecb5;color:#664d03;padding:12px 16px;border-radius:6px;margin:12px 0;">
+    <strong>Preprocessing Warnings:</strong>
+    <ul style="margin:6px 0 0 18px;">
+      {% for warn in meta_warnings %}
+        <li>{{ warn }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  <h4>Processing Metadata</h4>
+  <ul>
+    {% for k, v in proc_meta.items() %}
+      {% if k != 'warnings' %}
+        <li><strong>{{ k }}:</strong> {{ v }}</li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <h4>Model Limitations &amp; Interpretation</h4>
+  <ul>
+    {% for lim in limitations %}
+      {% if lim not in meta_warnings %}
+        <li>{{ lim }}</li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <a class="btn-outline" href="{{ url_for('main.dashboard') }}">Back to Dashboard</a>
+</div>
+{% endblock %}

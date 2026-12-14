@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-11-29T13:10:16.934049+00:00",
+  "notes": [
+    "Preserved v2 baseline artifacts prior to leak-free split and retraining experiments.",
+    "WARNING: confusion_matrix.png and training_curve.png have mtime 2026-11-26 20:27:08 (predating model.pt and metadata.json mtime 2026-11-29 17:49-17:50) and are preserved as potentially stale historical plots."
+  ],
+  "artifacts": {
+    "saved_models\\image_mobilenet_v2_backup\\model.pt": {
+      "source": "saved_models\\image_mobilenet\\model.pt",
+      "sha256": "9fc8d68f75e091a4ae83fd40d1d0b08e54e76c73d6802ecae70de20cd6dae8eb",
+      "size_bytes": 6195034,
+      "mtime_iso": "2026-11-29T17:49:26.593652",
+      "potentially_stale": false
+    },
+    "saved_models\\image_mobilenet_v2_backup\\metadata.json": {
+      "source": "saved_models\\image_mobilenet\\metadata.json",
+      "sha256": "10eaa4e8d676f5f58bc75fc8eabf549ab3e7af9c025080b5cfd81c02a29c61ae",
+      "size_bytes": 1725,
+      "mtime_iso": "2026-11-29T17:50:00.126023",
+      "potentially_stale": false
+    },
+    "saved_models\\image_mobilenet_v2_backup\\confusion_matrix.png": {
+      "source": "saved_models\\image_mobilenet\\confusion_matrix.png",
+      "sha256": "90ed0c1f3f39a618d83f594a904af9c88a2d4fdef17e1ae30efec841b4c8cc4a",
+      "size_bytes": 26003,
+      "mtime_iso": "2026-11-26T20:27:08.263331",
+      "potentially_stale": true
+    },
+    "saved_models\\image_mobilenet_v2_backup\\training_curve.png": {
+      "source": "saved_models\\image_mobilenet\\training_curve.png",
+      "sha256": "a1f2808ead6fef18e714ae16f42b611d6bcff232bf1ea6e0dfbe8a215bb88240",
+      "size_bytes": 30868,
+      "mtime_iso": "2026-11-26T20:27:08.176051",
+      "potentially_stale": true
+    },
+    "datasets\\image\\splits_v2_backup.csv": {
+      "source": "datasets\\image\\splits.csv",
+      "sha256": "a305a95dd800effa991e00933bcd93c13c774b4ce658861c15b805e26c103d58",
+      "size_bytes": 100119,
+      "mtime_iso": "2026-11-27T12:56:57.734781",
+      "potentially_stale": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — TruthLens{% endblock %}
+{% block content %}
+<h2>Analysis Overview</h2>
+<div class="grid-4">
+  <div class="card"><div style="color:var(--muted);">Total Analyses</div><div class="stat-num">{{ total_count }}</div></div>
+  <div class="card"><div style="color:var(--muted);">Image Analyses</div><div class="stat-num">{{ image_count }}</div></div>
+  <div class="card"><div style="color:var(--muted);">Video Analyses</div><div class="stat-num">{{ video_count }}</div></div>
+  <div class="card"><div style="color:var(--muted);">Audio Analyses</div><div class="stat-num">{{ audio_count }}</div></div>
+</div>
+<div class="card">
+  <h3>Run New Modality Analysis</h3>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+    <a class="btn" href="{{ url_for('main.analyze_image') }}">Analyze Image</a>
+    <a class="btn" href="{{ url_for('main.analyze_video') }}">Analyze Video</a>
+    <a class="btn" href="{{ url_for('main.analyze_audio') }}">Analyze Audio</a>
+  </div>
+</div>
+<div class="card">
+  <h3>Recent Detection History</h3>
+  {% if recent_records %}
+  <table>
+    <thead><tr><th>Time (UTC)</th><th>Modality</th><th>File</th><th>Prediction</th><th>Score / Threshold</th><th>Details</th></tr></thead>
+    <tbody>
+      {% for r in recent_records %}
+      <tr>
+        <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ r.modality|upper }}</td>
+        <td>{{ r.original_filename }}</td>
+        <td><span class="badge {{ 'badge-manip' if r.predicted_label == 'MANIPULATED' else 'badge-auth' }}">{{ r.predicted_label }}</span></td>
+        <td>{{ '%.4f'|format(r.manipulation_score) }} (thr {{ '%.2f'|format(r.decision_threshold) }})</td>
+        <td><a href="{{ url_for('main.result_detail', record_id=r.id) }}" style="color:var(--accent);">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--muted);">No analyses recorded yet. Upload an image, video, or audio clip to begin.</p>
+  {% endif %}
+</div>
+{% endblock %}

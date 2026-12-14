@@ -1,0 +1,49 @@
+{
+  "modality": "audio",
+  "model_name": "audio_mfcc_logreg_v1",
+  "architecture": "126-dim MFCC+Delta+Spectral Summary + LogisticRegression",
+  "class_to_idx": {
+    "AUTHENTIC": 0,
+    "MANIPULATED": 1
+  },
+  "positive_class": "MANIPULATED",
+  "decision_threshold": 0.48,
+  "preprocessing": {
+    "sample_rate": 16000,
+    "duration_sec": 2.0,
+    "feature_type": "mfcc_summary"
+  },
+  "validation_metrics": {
+    "accuracy": 0.7716535433070866,
+    "f1_manipulated": 0.7716535433070866,
+    "roc_auc": 0.8478908188585609
+  },
+  "test_metrics": {
+    "accuracy": 0.8582677165354331,
+    "precision_manipulated": 0.8615384615384616,
+    "recall_manipulated": 0.8615384615384616,
+    "f1_manipulated": 0.8615384615384616,
+    "roc_auc": 0.9086848635235732,
+    "confusion_matrix": [
+      [
+        53,
+        9
+      ],
+      [
+        9,
+        56
+      ]
+    ]
+  },
+  "dataset_info": {
+    "source": "UncovAI/FOR-2sec 760-clip subset (LGPL-3.0)",
+    "train_clips": 506,
+    "val_clips": 127,
+    "test_clips": 127
+  },
+  "limitations": [
+    "Collapses temporal frame sequence into mean/std statistics.",
+    "Trained on clean 2-second 16kHz studio/TTS clips; noisy telephony audio may degrade accuracy.",
+    "Splits are at clip level (no speaker IDs in the data), so the same speaker or voice engine may appear in train and test; real-world accuracy on unseen speakers is likely lower."
+  ]
+}

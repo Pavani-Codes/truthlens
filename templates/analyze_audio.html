@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Audio Analysis — TruthLens{% endblock %}
+{% block content %}
+<div class="card" style="max-width:620px;margin:1rem auto;">
+  <h2>Audio Authenticity Analysis</h2>
+  <p style="color:var(--muted);">Resamples audio to 16 kHz mono, extracts a 2D Log-Mel Spectrogram, and scores spectral/temporal vocoder artifacts. Supported formats: WAV, FLAC, OGG, MP3.</p>
+  <form method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Select Audio File</label>
+    <input type="file" name="media_file" accept=".wav,.flac,.ogg,.mp3" required>
+    <button type="submit" class="btn">Analyze Audio</button>
+  </form>
+</div>
+{% endblock %}

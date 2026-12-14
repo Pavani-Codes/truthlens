@@ -1,0 +1,63 @@
+{
+  "modality": "image",
+  "model_name": "image_mobilenet_v3_small_faces_v2",
+  "architecture": "MobileNetV3-Small (224x224 face-crop, blocks 0-7 frozen)",
+  "class_to_idx": {
+    "AUTHENTIC": 0,
+    "MANIPULATED": 1
+  },
+  "positive_class": "MANIPULATED",
+  "decision_threshold": 0.46,
+  "preprocessing": {
+    "image_size": [
+      224,
+      224
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "feature_type": "rgb_tensor"
+  },
+  "validation_metrics": {
+    "accuracy": 0.756578947368421,
+    "f1_manipulated": 0.783625730994152,
+    "roc_auc": 0.8509840674789129
+  },
+  "test_metrics": {
+    "threshold": 0.46,
+    "accuracy": 0.7419354838709677,
+    "precision_manipulated": 0.8604651162790697,
+    "recall_manipulated": 0.7254901960784313,
+    "f1_manipulated": 0.7872340425531915,
+    "roc_auc": 0.8503514613392527,
+    "confusion_matrix": [
+      [
+        41,
+        12
+      ],
+      [
+        28,
+        74
+      ]
+    ]
+  },
+  "dataset_info": {
+    "source": "Thien0103/DeepFake_Extracted_Face_Images (768-image subset, 28.31 MB)",
+    "task_scope": "Real vs. Deepfake/AI-generated human face detection",
+    "train_count": 461,
+    "val_count": 152,
+    "test_count": 155
+  },
+  "limitations": [
+    "Trained on 224x224 extracted human face crops; optimized for facial authenticity rather than non-face scenes.",
+    "Sigmoid score is uncalibrated; interpret relative to the validation-tuned decision threshold.",
+    "Studio-lit or heavily smoothed portrait photos outside 224x224 video-frame crops may trigger elevated manipulation scores due to domain shift."
+  ]
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TruthLens — Multimodal Media Authenticity{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    nav .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
+    nav .links { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; font-size: 0.92rem; }
+    nav a:hover { color: var(--accent); }
+    .container { max-width: 1020px; margin: 2rem auto; padding: 0 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    .stat-num { font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .btn { background: var(--accent); color: #0f172a; border: none; border-radius: 6px; padding: 0.6rem 1.15rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; font-size: 0.92rem; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.45rem 0.9rem; cursor: pointer; font-size: 0.88rem; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="file"] {
+      width: 100%; padding: 0.65rem; margin: 0.4rem 0 1rem; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; color: var(--text);
+    }
+    .alert { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid var(--border); }
+    .alert-danger { background: rgba(239,68,68,0.15); border-color: var(--danger); }
+    .alert-success { background: rgba(34,197,94,0.15); border-color: var(--ok); }
+    .alert-info, .alert-warning { background: rgba(56,189,248,0.12); border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .badge { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .badge-auth { background: rgba(34,197,94,0.2); color: #86efac; }
+    .badge-manip { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .disclaimer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('auth.login') }}">TruthLens</a>
+    <div class="links">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('main.analyze_image') }}">Image</a>
+        <a href="{{ url_for('main.analyze_video') }}">Video</a>
+        <a href="{{ url_for('main.analyze_audio') }}">Audio</a>
+        <a href="{{ url_for('main.history') }}">History</a>
+        <a href="{{ url_for('main.models_info') }}">Models</a>
+        <form method="POST" action="{{ url_for('auth.logout') }}" style="display:inline;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn-outline">Logout ({{ current_user.username }})</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <div class="disclaimer">
+      Experimental Research System: Outputs indicate statistical similarity to training distributions and do not constitute forensic certification or proof of authenticity.
+    </div>
+  </div>
+</body>
+</html>

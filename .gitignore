@@ -1,0 +1,112 @@
+
+# ==========================================
+# PYTHON ENVIRONMENT
+# ==========================================
+.venv/
+venv/
+env/
+
+# ==========================================
+# PYTHON CACHE
+# ==========================================
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# ENVIRONMENT VARIABLES / SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# DATABASES
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# ==========================================
+# DATASETS
+# ==========================================
+datasets/
+
+# ==========================================
+# EVALUATION IMAGES
+# ==========================================
+eval_images/
+
+# ==========================================
+# SAMPLE MEDIA FILES
+# ==========================================
+fakeaudio1.wav
+fakeaudio2.wav
+fakeimage1.jpg
+fakeimage2.jpg
+fakeimage3.jpg
+fakevideo.mp4
+
+realaudio.ogg
+realvideo.mp4
+realvideo (2).mp4
+
+# ==========================================
+# UPLOADED MEDIA
+# ==========================================
+uploads/
+
+# ==========================================
+# TRAINED MODEL WEIGHTS
+# ==========================================
+*.pth
+*.pt
+*.ckpt
+*.joblib
+*.pkl
+*.onnx
+
+# Keep saved_models metadata.json files tracked
+
+# ==========================================
+# GENERATED REPORTS / SOURCE DUMPS
+# ==========================================
+truthlens_full_code.txt
+TruthLens_Source_Code.txt
+truthlens_review*.txt
+truthlens_full_review.txt
+
+# ==========================================
+# BACKUPS / TEMPORARY FILES
+# ==========================================
+*.backup_*
+*.bak
+*.tmp
+README.md.backup_20261130_183151
+
+# ==========================================
+# LOGS
+# ==========================================
+*.log
+
+# ==========================================
+# TEST COVERAGE
+# ==========================================
+.coverage
+htmlcov/
+
+# ==========================================
+# IDE / EDITOR
+# ==========================================
+.vscode/
+.idea/
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
